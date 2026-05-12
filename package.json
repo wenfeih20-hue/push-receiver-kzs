@@ -37,9 +37,9 @@
     "author": "Eneris & MatthieuLemoine",
     "license": "MIT",
     "bugs": {
-        "url": "https://github.com/eneris/push-receiver/issues"
+        "url": "https://github.com/wenfeih20-hue/push-receiver-kzs/issues"
     },
-    "homepage": "https://github.com/eneris/push-receiver#readme",
+    "homepage": "https://github.com/wenfeih20-hue/push-receiver-kzs#readme",
     "devDependencies": {
         "@types/node": "^16.18.126",
         "@types/node-fetch": "^2.6.12",

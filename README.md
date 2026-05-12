@@ -1,30 +1,33 @@
-# push-receiver
+# push-receiver-kzs
 
-A library to subscribe to GCM/FCM and receive notifications within a node process.
+A library to subscribe to GCM/FCM and receive notifications within a node process.  
+（由上游 `push-receiver` / `@eneris/push-receiver` 思路延续，以 npm 包名 **`push-receiver-kzs`** 发布。）
 
-## When should I use `push-receiver` ?
+## When should I use `push-receiver-kzs` ?
 
 - I want to **receive** push notifications sent using Firebase Cloud Messaging in an [electron](https://github.com/electron/electron) desktop application.
 - I want to communicate with a node process/server using Firebase Cloud Messaging infrastructure.
 
-## When should I not use `push-receiver` ?
+## When should I not use `push-receiver-kzs` ?
 
 - I want to **send** push notifications (use the firebase SDK instead)
 - My application is running on a FCM supported platform (Android, iOS, Web).
 
 ## Install
 
-`
-npm i -S @eneris/push-receiver
-`
+```bash
+npm i -S push-receiver-kzs
+```
 
 ## Requirements 
 
 - Node **>=16**（含 **Electron 22** 内置 Node 16.x）；HTTP 使用 `node-fetch` 以兼容无原生 `fetch` 的环境
 - Firebase credentials from `Step 1` - https://firebase.google.com/docs/web/setup
 
-## Acknowledgements 
-- https://github.com/MatthieuLemoine - for creating initial module on wich uppon in iterated
+## Acknowledgements
+
+- https://github.com/MatthieuLemoine — initial module this work iterated on
+- https://github.com/eneris/push-receiver — upstream maintenance and ideas
 
 ## Usage
 
@@ -46,48 +49,39 @@ interface ClientConfig {
 ### Node example
 
 ```javascript
-import { PushReceiver } from '@eneris/push-receiver'
+import { PushReceiver, PushSender } from 'push-receiver-kzs'
 
-(async () => {
+;(async () => {
     const instance = new PushReceiver({
         debug: true,
         persistentIds: [], // Recover stored ids of all previous notifications
         firebase: {
-            // ...Firebase web credentials
+            // ... Firebase web client config (projectId, appId, apiKey, messagingSenderId, …)
         },
-        credentials: null, // Insert credentials here after the first run
+        // Omit `credentials` on first run; persist `newCredentials` from onCredentialsChanged, then pass them back here
     })
 
     const stopListeningToCredentials = instance.onCredentialsChanged(({ oldCredentials, newCredentials }) => {
         console.log('Client generated new credentials.', newCredentials)
-        // Save them somewhere! And decide if thing are needed to re-subscribe
+        // Persist newCredentials and reload them on the next process start
     })
 
-    const stopListeningToNotifications = instance.onNotification(notification => {
-        // Do someting with the notification
+    const stopListeningToNotifications = instance.onNotification((notification) => {
         console.log('Notification received', notification)
     })
 
     await instance.connect()
-
-    
-    await instance.connect()
-
     console.log('connected')
 
     const sender = new PushSender({
-        // Firebase service account credentials here
+        /* Firebase service account JSON: type, project_id, private_key, client_email, … */
     })
 
-    console.log('server created')
-
-    await sender.testMessage(instance.config.credentials.fcm.token)
-
+    await sender.testMessage(instance.fcmToken)
     console.log('message sent')
 
     stopListeningToCredentials()
     stopListeningToNotifications()
-
     instance.destroy()
 })()
 ```
