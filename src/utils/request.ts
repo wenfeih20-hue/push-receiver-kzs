@@ -1,3 +1,4 @@
+import fetch, { type RequestInit, type Response } from 'node-fetch'
 import delay from './timeout'
 import Logger from './logger'
 import type { ClientConfig } from '../types'
@@ -8,11 +9,11 @@ const MAX_RETRY_TIMEOUT = 15
 // Step in seconds
 const RETRY_STEP = 5
 
-export default function requestWithRety(url: string, options?: globalThis.RequestInit, maxRetries = 3): Promise<Response> {
+export default function requestWithRety(url: string, options?: RequestInit, maxRetries = 3): Promise<Response> {
     return retry(0, url, options, maxRetries)
 }
 
-async function retry(retryCount = 0, url: string, options?: globalThis.RequestInit, maxRetries = 3): Promise<Response> {
+async function retry(retryCount = 0, url: string, options?: RequestInit, maxRetries = 3): Promise<Response> {
     try {
         return await fetch(url, options)
             .then(async (response) => { // Serer responded

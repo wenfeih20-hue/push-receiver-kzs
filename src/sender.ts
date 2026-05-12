@@ -98,10 +98,10 @@ export default class PushSender {
                     token: fcmToken
                 }
             }),
-            headers: new Headers({
+            headers: {
                 'Content-Type': 'application/json',
-                Authorization: `Bearer ${serverAuthToken.access_token}`
-            })
+                Authorization: `Bearer ${serverAuthToken.access_token}`,
+            },
         }).then(async (response) => {
             const data = await response.json() as { failure: boolean }
 

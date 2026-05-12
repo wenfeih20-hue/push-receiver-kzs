@@ -10,7 +10,8 @@ const AUTH_VERSION = 'FIS_v2'
 const SDK_VERSION = 'w:0.6.6'
 
 // TODO: FIXME it is optional to send it but better to implement proper heatbeat in the future
-const getEmptyHeatbeat = () => btoa(JSON.stringify({ heartbeats: [], version: 2 })).toString()
+const getEmptyHeatbeat = () =>
+    Buffer.from(JSON.stringify({ heartbeats: [], version: 2 }), 'utf8').toString('base64')
 
 function generateFirebaseFID() {
     // A valid FID has exactly 22 base64 characters, which is 132 bits, or 16.5

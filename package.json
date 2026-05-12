@@ -1,6 +1,6 @@
 {
-    "name": "@eneris/push-receiver",
-    "version": "4.3.1",
+    "name": "push-receiver-kzs",
+    "version": "1.0.0",
     "description": "A module to subscribe to GCM/FCM and receive notifications within a node process.",
     "main": "dist/index.js",
     "types": "dist/index.d.ts",
@@ -10,19 +10,19 @@
         "*.md"
     ],
     "scripts": {
-        "protos:convert": "yarn pbjs -t static-module --force-long --wrap commonjs -o ./src/protos.js ./src/protos/*.proto",
-        "protos": "yarn pbts -o ./src/protos.d.ts ./src/protos.js",
-        "protos:build": "yarn protos:convert && yarn protos",
+        "protos:convert": "pbjs -t static-module --force-long --wrap commonjs -o ./src/protos.js ./src/protos/*.proto",
+        "protos": "pbts -o ./src/protos.d.ts ./src/protos.js",
+        "protos:build": "npm run protos:convert && npm run protos",
         "protos:copy": "cp ./src/protos.* ./dist/",
-        "build": "yarn protos:build && yarn tsc && yarn protos:copy",
-        "prepublish": "yarn build",
-        "lint": "yarn eslint 'src/**/*.ts'",
-        "precommit": "yarn lint && yarn build",
-        "prepare": "yarn prepublish"
+        "build": "npm run protos:build && tsc && npm run protos:copy",
+        "prepublishOnly": "npm run build",
+        "lint": "eslint 'src/**/*.ts'",
+        "precommit": "npm run lint && npm run build",
+        "prepare": "npm run build"
     },
     "repository": {
         "type": "git",
-        "url": "git+ssh://git@github.com/eneris/push-receiver.git"
+        "url": "git+ssh://git@github.com/wenfeih20-hue/push-receiver-kzs.git"
     },
     "keywords": [
         "push",
@@ -41,7 +41,8 @@
     },
     "homepage": "https://github.com/eneris/push-receiver#readme",
     "devDependencies": {
-        "@types/node": "^22.8.2",
+        "@types/node": "^16.18.126",
+        "@types/node-fetch": "^2.6.12",
         "@typescript-eslint/eslint-plugin": "^8.12.1",
         "@typescript-eslint/parser": "^8.12.1",
         "eslint": "^9.13.0",
@@ -52,9 +53,10 @@
         "http_ece": "^1.2.1",
         "jsonwebtoken": "^9.0.2",
         "long": "^5.2.3",
+        "node-fetch": "^2.7.0",
         "protobufjs": "^7.4.0"
     },
     "engines": {
-        "node": ">=20"
+        "node": ">=16"
     }
 }

@@ -20,7 +20,7 @@ npm i -S @eneris/push-receiver
 
 ## Requirements 
 
-- Node v20 (async/await/randomUUID/fetch support)
+- Node **>=16**（含 **Electron 22** 内置 Node 16.x）；HTTP 使用 `node-fetch` 以兼容无原生 `fetch` 的环境
 - Firebase credentials from `Step 1` - https://firebase.google.com/docs/web/setup
 
 ## Acknowledgements 
